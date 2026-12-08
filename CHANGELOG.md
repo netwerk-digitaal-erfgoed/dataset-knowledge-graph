@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.0](https://github.com/netwerk-digitaal-erfgoed/dataset-knowledge-graph/compare/v4.0.0...v4.1.0) (2026-12-08)
+
+
+### Features
+
+* **deps:** read datasets from their dumps first ([#609](https://github.com/netwerk-digitaal-erfgoed/dataset-knowledge-graph/issues/609)) ([5830d3a](https://github.com/netwerk-digitaal-erfgoed/dataset-knowledge-graph/commit/5830d3a4225a59eedae969b9f4f5dc3463f99a70))
+
 ## [4.0.0](https://github.com/netwerk-digitaal-erfgoed/dataset-knowledge-graph/compare/v3.3.2...v4.0.0) (2026-11-25)
 
 
