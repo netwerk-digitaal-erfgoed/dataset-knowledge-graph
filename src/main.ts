@@ -241,11 +241,11 @@ try {
     distributionResolver: new ImportResolver(new SparqlDistributionResolver(), {
       importer,
       server,
-      // Endpoint-first, but empirical: when a declared SPARQL endpoint passes
-      // probing yet fails to serve an analysis stage, fall back to importing the
-      // dataset’s data dump and re-run all stages locally, rather than storing a
-      // partial, internally inconsistent summary (ldelements/lde#445).
-      strategy: 'sparqlWithImportFallback',
+      // Dump first: an unchanged dump is skipped on the next run, while a
+      // dataset read from its endpoint, which has no change fingerprint, is
+      // reprocessed every time. A dataset without a dump, or whose dump fails
+      // to import, is read from its endpoint.
+      sources: ['dump', 'endpoint'],
     }),
     stages,
     plugins: [schemaOrgPartitionMergePlugin(), provenancePlugin()],
