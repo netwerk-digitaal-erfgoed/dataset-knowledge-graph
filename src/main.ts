@@ -235,18 +235,27 @@ const provenanceStore = config.SERVED_SPARQL_ENDPOINT
     })
   : undefined;
 
+// A publisher who offers the same data in several data models declares which
+// distributions conform to SCHEMA-AP-NDE: read only those, so the data
+// validated against the profile is never another model of the same records.
+const profiles = [new URL(SCHEMA_AP_NDE_PROFILE)];
+
 try {
   await new Pipeline({
     datasetSelector,
-    distributionResolver: new ImportResolver(new SparqlDistributionResolver(), {
-      importer,
-      server,
-      // Dump first: an unchanged dump is skipped on the next run, while a
-      // dataset read from its endpoint, which has no change fingerprint, is
-      // reprocessed every time. A dataset without a dump, or whose dump fails
-      // to import, is read from its endpoint.
-      sources: ['dump', 'endpoint'],
-    }),
+    distributionResolver: new ImportResolver(
+      new SparqlDistributionResolver({profiles}),
+      {
+        importer,
+        server,
+        profiles,
+        // Dump first: an unchanged dump is skipped on the next run, while a
+        // dataset read from its endpoint, which has no change fingerprint, is
+        // reprocessed every time. A dataset without a dump, or whose dump fails
+        // to import, is read from its endpoint.
+        sources: ['dump', 'endpoint'],
+      },
+    ),
     stages,
     plugins: [schemaOrgPartitionMergePlugin(), provenancePlugin()],
     // Skip datasets unchanged since the last run. pipelineVersion is the opaque
