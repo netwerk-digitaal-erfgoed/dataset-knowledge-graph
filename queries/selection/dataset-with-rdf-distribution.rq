@@ -28,8 +28,10 @@ CONSTRUCT {
     OPTIONAL { ?distribution dct:conformsTo ?conformsTo. }
     # The dataset register normalizes `+gzip`/`+zip` mediaType suffixes into a
     # separate dcat:compressFormat, so only the plain RDF mediaTypes need to
-    # be listed here.
-    FILTER(?conformsTo = <https://www.w3.org/TR/sparql11-protocol/>
+    # be listed here. The protocol check must not bind ?conformsTo: a SPARQL
+    # distribution also declares the profile of its data, and that row must be
+    # kept for the resolvers to select by profile.
+    FILTER(EXISTS { ?distribution dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> }
         || ?distribution_mediaType = <https://www.iana.org/assignments/media-types/application/ld+json>
         || ?distribution_mediaType = <https://www.iana.org/assignments/media-types/application/n-quads>
         || ?distribution_mediaType = <https://www.iana.org/assignments/media-types/application/n-triples>

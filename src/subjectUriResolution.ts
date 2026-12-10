@@ -988,7 +988,9 @@ const defaultSampleUris: SampleUris = (
   {distribution},
 ) => {
   const fetcher = new SparqlEndpointFetcher({timeout: SAMPLE_TIMEOUT_MS});
-  const endpoint = distribution.accessUrl.toString();
+  // queryUrl leaves out a graph named in the access URL, which the sample
+  // query scopes itself with FROM.
+  const endpoint = distribution.queryUrl.toString();
   return sampleSubjects(
     query => selectSubjects(fetcher, endpoint, query),
     uriSpace,
