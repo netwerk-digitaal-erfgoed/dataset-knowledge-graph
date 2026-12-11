@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.2.1](https://github.com/netwerk-digitaal-erfgoed/dataset-knowledge-graph/compare/v4.2.0...v4.2.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** sample nested nodes for every shape and revalidate when shapes change ([#617](https://github.com/netwerk-digitaal-erfgoed/dataset-knowledge-graph/issues/617)) ([d7c16f8](https://github.com/netwerk-digitaal-erfgoed/dataset-knowledge-graph/commit/d7c16f8a49ea4d6a70ee0266e45b3dbaa6110b86))
+
 ## [4.2.0](https://github.com/netwerk-digitaal-erfgoed/dataset-knowledge-graph/compare/v4.1.0...v4.2.0) (2026-12-11)
 
 
