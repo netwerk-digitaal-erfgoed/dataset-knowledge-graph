@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.2.0](https://github.com/netwerk-digitaal-erfgoed/dataset-knowledge-graph/compare/v4.1.0...v4.2.0) (2026-12-11)
+
+
+### Features
+
+* **deps:** read only the distributions that declare SCHEMA-AP-NDE ([#613](https://github.com/netwerk-digitaal-erfgoed/dataset-knowledge-graph/issues/613)) ([1c40230](https://github.com/netwerk-digitaal-erfgoed/dataset-knowledge-graph/commit/1c402305921d6a506d6a868309347f67c8ba321a))
+
 ## [4.1.0](https://github.com/netwerk-digitaal-erfgoed/dataset-knowledge-graph/compare/v4.0.0...v4.1.0) (2026-12-08)
 
 
