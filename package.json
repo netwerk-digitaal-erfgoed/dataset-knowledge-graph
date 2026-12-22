@@ -41,7 +41,7 @@
     "@lde/pipeline-shacl-validator": "^0.39.0",
     "@lde/pipeline-void": "^0.55.0",
     "@lde/sparql-qlever": "^0.24.0",
-    "@netwerk-digitaal-erfgoed/network-of-terms-catalog": "^11.12.1",
+    "@netwerk-digitaal-erfgoed/network-of-terms-catalog": "^11.12.2",
     "@rdfjs/namespace": "^2.0.1",
     "@tpluscode/rdf-ns-builders": "^7.0.0",
     "env-schema": "^8.0.2",
